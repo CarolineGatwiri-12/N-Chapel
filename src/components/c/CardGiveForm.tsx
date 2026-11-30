@@ -5,6 +5,7 @@ import { Box, Button, chakra, Field, Input, NativeSelect, Stack, Text } from "@c
 import { CheckCircle2 } from "lucide-react";
 import { RichText } from "../RichText";
 import { toaster } from "../ui/toaster";
+import { submitForm } from "@/lib/forms";
 import { FilterBarChip, FilterBarChips, FilterBarRoot } from "../recipe-parts";
 
 type Props = {
@@ -21,7 +22,7 @@ const fmt = (n: number) => n.toLocaleString("en-KE");
 
 /**
  * Card / online giving form. Preset amounts in KES (500 / 1,000 / 5,000 /
- * Other). Posts to /api/forms; payment provider is TODO.
+ * Other). Posts via submitForm (src/lib/forms.ts); payment provider is TODO.
  */
 export function CardGiveForm({ givingTypes, givingTypesNote, currencies, presets, providerNote, successMessage }: Props) {
   const [values, setValues] = useState({ name: "", email: "", phone: "", givingType: "", currency: "KES" });
@@ -57,12 +58,7 @@ export function CardGiveForm({ givingTypes, givingTypesNote, currencies, presets
     if (!validate()) return;
     setStatus("sending");
     try {
-      const res = await fetch("/api/forms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formId: "give-card", values: { ...values, amount } }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      await submitForm("give-card", { ...values, amount });
       setStatus("success");
       toaster.create({ type: "success", title: "Details received" });
     } catch {

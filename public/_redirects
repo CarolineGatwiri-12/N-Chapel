@@ -1,0 +1,31 @@
+# Cloudflare static assets redirects (moved here from next.config.ts).
+# Format: <from> <to> <status>. Query strings can't be matched here; the old
+# /resources?type=… links are redirected in the browser by ResourceHub.
+
+/visit                 /new-here/plan-your-visit   301
+/connect               /get-involved               301
+/info-desk             /events                     301
+/donate                /give                       301
+/podcast               /podcasts                   301
+
+# Resource Library (old WordPress pages)
+/family-worship-pack       /resources/family-worship   301
+/family-worship-packs      /resources/family-worship   301
+/quest-childrens-material  /resources/quest-kids       301
+/childrens-material        /resources/quest-kids       301
+/children-material         /resources/quest-kids       301
+/bible-study-devotionals   /resources/bible-studies    301
+/devotionals               /resources/bible-studies    301
+/prayer-fasting            /resources/prayer-fasting   301
+/prayer-and-fasting        /resources/prayer-fasting   301
+
+# Blog posts that got new slugs
+/blog/blog-detail-the-merciful  /blog/when-baca-becomes-berakah  301
+/blog/kenya-tanzania-malawi-zambia-zimbabwe-botswana-eswatini-lesotho-and-south-africa  /blog/haggai-compassion-over-judgement  301
+/blog/hope-misappropriated-luke-24  /blog/hope-misappropriated  301
+
+# Publications and marriage banns
+/our-publications        /publications               301
+/about/publications      /publications               301
+/marriage-banns          /info-desk/marriage-banns   301
+/about/marriage-banns    /info-desk/marriage-banns   301

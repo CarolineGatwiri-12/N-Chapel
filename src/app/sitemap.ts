@@ -9,6 +9,9 @@ import { publications } from "@content/publications";
 import { parseDate } from "@/lib/dates";
 import { isUpcoming, nairobiToday } from "@/lib/events";
 
+/** Generated once at build time (static export). */
+export const dynamic = "force-static";
+
 /** lastModified only when the content date is a real date (not a TODO). */
 const validDate = (iso: string) => {
   const d = parseDate(iso);

@@ -19,8 +19,6 @@ import { AlertIndicator, AlertRoot, AlertTitle } from "@/components/primitives";
 
 export const dynamicParams = false;
 
-/** Re-render hourly so "this event has ended" follows today's date, not the build date */
-export const revalidate = 3600;
 
 export function generateStaticParams() {
   return publishedEvents.map((e) => ({ slug: e.slug }));

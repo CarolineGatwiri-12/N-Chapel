@@ -18,6 +18,7 @@ import {
 import { CheckCircle2 } from "lucide-react";
 import type { FormDefinition, FormField } from "@content/types";
 import { toaster } from "./ui/toaster";
+import { submitForm } from "@/lib/forms";
 
 type Values = Record<string, string | boolean>;
 
@@ -60,7 +61,7 @@ function validate(field: FormField, value: string | boolean): string | null {
 /**
  * Accessible form renderer: visible labels, helper and error text linked to
  * inputs, errors shown on blur and on submit, focus moved to the first error,
- * success panel announced to screen readers. Posts to /api/forms.
+ * success panel announced to screen readers. Posts via submitForm (src/lib/forms.ts).
  */
 export function Form({ form, defaults, prefillFromQuery, hideTitle, plain, stacked }: Props) {
   const [values, setValues] = useState<Values>(() => initialValues(form, defaults));
@@ -119,12 +120,7 @@ export function Form({ form, defaults, prefillFromQuery, hideTitle, plain, stack
     }
     setStatus("sending");
     try {
-      const res = await fetch("/api/forms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formId: form.id, values }),
-      });
-      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+      await submitForm(form.id, values);
       setStatus("success");
       toaster.create({ type: "success", title: "Sent", description: form.successMessage });
     } catch {

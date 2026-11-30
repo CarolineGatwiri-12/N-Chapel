@@ -47,8 +47,6 @@ shots/
 # Claude Code local skills/settings (private)
 .claude/
 
-# OpenNext
-.open-next
 
 # wrangler files
 .wrangler
