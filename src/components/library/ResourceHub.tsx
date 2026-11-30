@@ -102,6 +102,18 @@ export function ResourceHub({ series, seasons, resources, section, featuredSlug 
     return next.toString() ? `?${next}` : "";
   };
 
+  // Old links like /resources?type=kids-craft: each Type has its own page now.
+  // (Was a next.config redirect; a static export can't match query strings.)
+  const legacyType = section ? "" : type;
+  useEffect(() => {
+    if (!legacyType) return;
+    const next = new URLSearchParams(window.location.search);
+    next.delete("type");
+    next.delete("page");
+    const query = next.toString();
+    router.replace(`/resources/${getSection(legacyType).slug}${query ? `?${query}` : ""}`);
+  }, [legacyType, router]);
+
   const set = (key: string, value: string) => {
     if (key === "type") {
       // A Type is a page of its own

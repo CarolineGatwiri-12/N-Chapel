@@ -1,26 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
   "name": "n-chapel",
-  "compatibility_date": "2026-11-27",
-  "compatibility_flags": [
-    "global_fetch_strictly_public"
-  ],
+  "compatibility_date": "2026-11-01",
+  // Static site only: `next build` writes `out/`, Cloudflare serves it directly.
+  // No Worker script runs, so there is no CPU limit to hit.
   "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-  {
-    "binding": "WORKER_SELF_REFERENCE",
-    "service": "n-chapel"
-  }
-],
- 
-  "images": {
-    "binding": "IMAGES"
-  },
-  "observability": {
-    "enabled": true
+    "directory": "./out",
+    "not_found_handling": "404-page"
   }
 }

@@ -12,8 +12,6 @@ export const metadata = pageMetadata({
   path: "/events",
 });
 
-/** Re-render at least hourly so "today" (Nairobi time) is never a build-time date */
-export const revalidate = 3600;
 
 export default function EventsPage() {
   // The browser re-reads today as well, so a cached page can't show an ended event as upcoming.

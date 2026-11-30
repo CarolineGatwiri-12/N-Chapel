@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
 
+/** Generated once at build time (static export). */
+export const dynamic = "force-static";
+
 export const alt = "Nairobi Chapel Ngong Road. Sundays 9:00 and 11:30 AM";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

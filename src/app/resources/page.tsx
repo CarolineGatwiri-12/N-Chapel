@@ -8,8 +8,6 @@ export const metadata = pageMetadata({
   path: "/resources",
 });
 
-/** "This week" is worked out from today's date, so re-render daily */
-export const revalidate = 86400;
 
 export default function ResourcesPage() {
   return <LibraryPage />;

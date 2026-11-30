@@ -56,7 +56,7 @@ function minutes(d: string) {
 
 export async function getPodcastEpisodes(): Promise<PodcastEpisode[]> {
   try {
-    const res = await fetch(site.podcast.feedUrl, { next: { revalidate: 3600 } });
+    const res = await fetch(site.podcast.feedUrl);
     if (!res.ok) return [];
     const xml = await res.text();
     return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]

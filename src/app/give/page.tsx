@@ -7,7 +7,6 @@ import { site } from "@content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { LinkButton } from "@/components/Button";
 import { CopyValue } from "@/components/CopyValue";
-import { MpesaGiveForm } from "@/components/c/MpesaGiveForm";
 import { Faq } from "@/components/Faq";
 import { HideWhenExpired } from "@/components/HideWhenExpired";
 import { Img } from "@/components/Img";
@@ -122,17 +121,13 @@ export default function GivePage() {
                   Give with M-Pesa
                 </Heading>
                 <Text color="fg.muted" maxW="408px" fontSize="15px" lineHeight="1.6">
-                  Choose what you&apos;re giving towards, and we&apos;ll send the M-Pesa prompt to your phone.
+                  Give from the M-Pesa menu on your phone using our Paybill number.
                 </Text>
               </Stack>
 
-              <MpesaGiveForm paybill={site.giving.paybill} />
-
-              {/* The Paybill, for anyone who prefers to pay from the M-Pesa menu */}
-              <Box borderTopWidth="1px" borderColor="#E2DDE6" pt="18px" mt="3">
-                <Text fontWeight="600" fontSize="15px" mb="3">
-                  Or pay with the Paybill
-                </Text>
+              {/* The Paybill. The STK-push prompt form was removed in the move to a
+                  static site (it needs a server); it is in git history on main. */}
+              <Box pt="2">
                 <Grid templateColumns={{ base: "1fr", sm: "180px 1fr" }} gap="6" p="4" bg="bg.warm" borderRadius="10px">
                   <CopyValue design label="Paybill number" value={site.giving.paybill} />
                   <Stack gap="6px">
@@ -243,7 +238,7 @@ export default function GivePage() {
                   ))}
                 </Grid>
                 <HStack gap="3" flexWrap="wrap">
-                  <LinkButton href="/give?reason=ppi-bible#mpesa">
+                  <LinkButton href="/give#mpesa">
                     Give to the Bible Drive
                   </LinkButton>
                   <LinkButton href={fund.cta.href} variant="secondary">

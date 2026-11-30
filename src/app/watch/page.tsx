@@ -18,8 +18,6 @@ export const metadata = pageMetadata({
   path: "/watch",
 });
 
-/** New uploads appear within the hour; the page itself stays static. */
-export const revalidate = 3600;
 
 const ease = "cubic-bezier(0.23, 1, 0.32, 1)";
 const enter = (delay: number) => ({ animation: `heroIn 700ms ${ease} ${delay}ms both` });

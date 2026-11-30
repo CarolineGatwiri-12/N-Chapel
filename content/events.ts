@@ -157,7 +157,7 @@ export const whatsOn: WhatsOnEvent[] = [
     audience: ["Everyone"],
     status: "ongoing",
     location: "Quest Centre (Bible drop-off)",
-    action: { label: "Give a Bible", href: "/give?reason=ppi-bible#mpesa" },
+    action: { label: "Give a Bible", href: "/give#mpesa" },
     published: true,
     body: [
       "Putting Bibles in the hands of 700 children in schools around us. KSh 1,000 gives one child their own Bible.",
