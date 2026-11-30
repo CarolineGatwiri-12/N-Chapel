@@ -46,3 +46,13 @@ shots/
 
 # Claude Code local skills/settings (private)
 .claude/
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+!.env.example
