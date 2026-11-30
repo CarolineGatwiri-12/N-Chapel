@@ -14,10 +14,19 @@ import {
 } from "./recipe-parts";
 
 /** Numbered pathway: horizontal on desktop, vertical on mobile. */
-export function Pathway({ steps, headingLevel = "h3" }: { steps: readonly Step[]; headingLevel?: "h2" | "h3" }) {
+export function Pathway({
+  steps,
+  headingLevel = "h3",
+  connector = false,
+}: {
+  steps: readonly Step[];
+  headingLevel?: "h2" | "h3";
+  /** draw a line joining the numbered diamonds */
+  connector?: boolean;
+}) {
   const columns = String(Math.min(Math.max(steps.length, 3), 5)) as "3" | "4" | "5";
   return (
-    <PathwayRoot columns={columns}>
+    <PathwayRoot columns={columns} connector={connector}>
       {steps.map((s, i) => (
         <PathwayStep key={s.title}>
           <PathwayNumber aria-hidden="true">

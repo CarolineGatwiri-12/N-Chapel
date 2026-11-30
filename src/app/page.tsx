@@ -32,7 +32,7 @@ export const metadata = {
 
 const container = { maxW: "container", px: { base: "5", md: "8" } } as const;
 
-/* 1. Full-bleed hero under the floating header (Figma: 786px tall) ------- */
+/* 1. Full-bleed hero under the floating header (full viewport, 900px floor on desktop) */
 function Hero() {
   const { hero } = home;
   return (
@@ -45,7 +45,7 @@ function Hero() {
       overflow="hidden"
       mt={{ base: `-${HEADER_HEIGHT.base}`, lg: `-${HEADER_HEIGHT.lg}` }}
       pt={{ base: HEADER_HEIGHT.base, lg: HEADER_HEIGHT.lg }}
-      minH={{ base: "560px", md: "786px" }}
+      minH={{ base: "max(640px, 100svh)", md: "max(900px, 100svh)" }}
       display="flex"
       alignItems="center"
     >
@@ -313,7 +313,7 @@ function InviteBand({ id, title }: { id: string; title: string }) {
 function Steps() {
   return (
     <Section id="new-here" title={home.steps.title} intro={home.steps.intro}>
-      <Pathway steps={home.steps.items} />
+      <Pathway steps={home.steps.items} connector />
       <HStack mt="10" gap="2" color="brand.fg">
         <Heart size={16} aria-hidden="true" />
         <LinkButton href={home.steps.prayer.href} variant="link">

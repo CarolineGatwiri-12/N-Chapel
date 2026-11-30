@@ -13,6 +13,8 @@ export const pathwayStepRecipe = defineSlotRecipe({
       gap: "14px",
       alignItems: "start",
       alignContent: "start",
+      // desktop: content row fills the step so CTAs can sit on a shared baseline
+      gridTemplateRows: { lg: "auto 1fr" },
     },
     // A small diamond, echoing the logo mark (the steps are a real sequence)
     number: {
@@ -34,7 +36,15 @@ export const pathwayStepRecipe = defineSlotRecipe({
       "& > span": { transform: "rotate(-45deg)" },
       "li:last-child > &": { bg: "accent.highlight", color: "accent.contrast" },
     },
-    content: { display: "grid", gap: "6px", alignContent: "start", "& > div:last-child": { pt: "8px" } },
+    content: {
+      display: { base: "grid", lg: "flex" },
+      flexDirection: "column",
+      gap: "6px",
+      alignContent: "start",
+      alignSelf: { lg: "stretch" },
+      // CTA: pushed to the bottom on desktop so links align across columns
+      "& > div:last-child": { pt: "8px", mt: { lg: "auto" } },
+    },
     title: { fontFamily: "heading", fontWeight: "600", fontSize: "1rem", lineHeight: "normal", color: "fg" },
     body: { fontFamily: "body", fontSize: "1rem", lineHeight: "1.5", color: "fg.muted" },
     meta: { textStyle: "small", color: "fg.muted", fontWeight: "600" },
@@ -47,15 +57,20 @@ export const pathwayStepRecipe = defineSlotRecipe({
     },
     connector: {
       true: {
+        // Thin line joining each diamond to the next. The diamond box is 40px
+        // (28px + 6px margin each side), so its centre is 20px in; the line
+        // leaves a 4px breath either side and spans the gap between steps
+        // (32px stacked on mobile, 50px across on desktop).
         step: {
           _after: {
             content: '""',
             position: "absolute",
             bg: "brand.muted",
-            left: { base: "27px", lg: "64px" },
-            top: { base: "64px", lg: "27px" },
-            width: { base: "2px", lg: "calc(100% - 72px + 24px)" },
-            height: { base: "calc(100% - 72px + 32px)", lg: "2px" },
+            borderRadius: "full",
+            left: { base: "19px", lg: "44px" },
+            top: { base: "44px", lg: "19px" },
+            width: { base: "2px", lg: "calc(100% + 50px - 48px)" },
+            height: { base: "calc(100% + 32px - 48px)", lg: "2px" },
           },
           _last: { _after: { display: "none" } },
         },
